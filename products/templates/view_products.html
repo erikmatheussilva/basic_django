@@ -1,0 +1,79 @@
+{% load static %}
+<!doctype html>
+<html>
+  <head>
+    <title>Products List</title>
+    <link
+      rel="stylesheet"
+      href="{% static 'products/styles/view-products.css' %}"
+    />
+  </head>
+  <body>
+    <h1>Products List</h1>
+
+    <!-- Display messages -->
+    {% if messages %}
+    <ul class="messages">
+      {% for message in messages %}
+      <li {% if message.tags %} class="{{ message.tags }}" {% endif %}>
+        {{ message }}
+      </li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+
+    <!-- Add Product Button -->
+    <a href="../view_form/" class="add-button">+ Add New Product</a>
+
+    <!-- Products Table -->
+    {% if products %}
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Quantity</th>
+          <th>Price</th>
+          <th>Perishable</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for product in products %}
+        <tr>
+          <td>{{ product.name }}</td>
+          <td>{{ product.quantity }}</td>
+          <td>${{ product.price }}</td>
+          <td>
+            {% if product.perishable %}
+            <span class="badge badge-yes">Yes</span>
+            {% else %}
+            <span class="badge badge-no">No</span>
+            {% endif %}
+          </td>
+          <td>
+            <a
+              type="button"
+              class="delete-button"
+              href="{% url 'delete_product' product.id %}"
+            >
+              Delete
+            </a>
+            <a
+              type="button"
+              class="edit-button"
+              href="{% url 'view_edit_form' product.id %}"
+            >
+              Edit
+            </a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <div class="no-products">
+      <p>No products found.</p>
+    </div>
+    {% endif %}
+  </body>
+</html>
